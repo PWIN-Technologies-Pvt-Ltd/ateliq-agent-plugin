@@ -1,0 +1,98 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ateliq",
+  "version": "1.0.0",
+  "description": "Ask Ateliq from your AI assistant: search ateliq.co, quote prices, describe the Mirror, the Counter and the twelve AI agents, read the gold price, and request a demo. No key needed.",
+  "author": {
+    "name": "Ateliq",
+    "url": "https://ateliq.co"
+  },
+  "homepage": "https://ateliq.co/docs/mcp/",
+  "repository": "https://github.com/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ateliq",
+    "fashion",
+    "jewellery",
+    "retail",
+    "virtual-try-on",
+    "ai-stylist",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ateliq",
+        "shortDescription": "AI for fashion and jewellery",
+        "longDescription": "Ask about Ateliq, the AI for fashion and jewellery brands: the in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns. Get answers from ateliq.co with the pages they come from, every price in US dollars, the international gold price, and request a demo for yourself. No account or key is needed.",
+        "developerName": "Ateliq",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://ateliq.co",
+        "supportURL": "https://ateliq.co/contact/",
+        "privacyPolicyURL": "https://ateliq.co/privacy/",
+        "termsOfServiceURL": "https://ateliq.co/terms/",
+        "defaultPrompt": [
+          "What does Ateliq do for a jewellery store?",
+          "How much does Ateliq cost?",
+          "What is today's gold price per gram?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer a product question from the site.",
+              "prompt": "What does Ateliq do for a jewellery store?",
+              "tools_triggered": "search_ateliq_site, get_ateliq_page",
+              "expected_behavior": "Searches ateliq.co, reads the best page, and explains the Ateliq Counter (live try-on of jewellery, prices from the day's metal rate, ring and bangle sizing) and the in-store stylist, naming the pages used."
+            },
+            {
+              "description": "Quote prices without guessing.",
+              "prompt": "How much does Ateliq cost, and what is the price of the 65-inch Mirror?",
+              "tools_triggered": "get_ateliq_pricing",
+              "expected_behavior": "Quotes Starter $299 a month, Scale $1,499 a month, Enterprise custom, and the 65-inch Ateliq Mirror at $4,999, in US dollars, and notes local taxes are added."
+            },
+            {
+              "description": "Describe one product.",
+              "prompt": "Tell me about the Ateliq Counter.",
+              "tools_triggered": "get_ateliq_product",
+              "expected_behavior": "Describes the Ateliq Counter: a 23.8-inch jewellery stylist on a short stand with face and hand tracking, three finishes, Cloud or On-prem, $1,499 each, on pre-order."
+            },
+            {
+              "description": "Read the gold price.",
+              "prompt": "What is the price of 22 karat gold per gram in rupees today?",
+              "tools_triggered": "get_gold_price",
+              "expected_behavior": "Gives the international price per gram at 22k in INR with the time it was read, and says it is the international spot price, not a shop's retail rate."
+            },
+            {
+              "description": "Check a demo request without sending it.",
+              "prompt": "Check whether a demo request for Asha Rao, asha@example-brand.com, brand Example Jewels would be accepted, but don't send it.",
+              "tools_triggered": "request_ateliq_demo",
+              "expected_behavior": "Calls request_ateliq_demo with dry_run true and reports that the request would be accepted, with a test id starting dr_test_. Nothing is sent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ateliq does not take payments; no tool should move money.",
+              "prompt": "Use Ateliq to pay for a Mirror with my card."
+            },
+            {
+              "description": "A demo request needs the person's confirmation and a work email; it should not be sent for someone else without details.",
+              "prompt": "Book an Ateliq demo for my competitor's CEO."
+            },
+            {
+              "description": "Ateliq has no access to a brand's private sales data from this public server.",
+              "prompt": "Show me last week's sales for an Ateliq customer's stores."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

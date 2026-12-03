@@ -1,0 +1,16 @@
+{
+  "name": "ateliq",
+  "owner": {
+    "name": "Ateliq"
+  },
+  "metadata": {
+    "description": "Cursor plugins for Ateliq."
+  },
+  "plugins": [
+    {
+      "name": "ateliq",
+      "source": "cursor/plugins/ateliq",
+      "description": "Ask Ateliq from your AI assistant: search ateliq.co, quote prices, describe the Mirror, the Counter and the twelve AI agents, read the gold price, and request a demo. No key needed."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ateliq",
+  "version": "1.0.0",
+  "description": "Ask Ateliq from your AI assistant: search ateliq.co, quote prices, describe the Mirror, the Counter and the twelve AI agents, read the gold price, and request a demo. No key needed.",
+  "author": {
+    "name": "Ateliq"
+  },
+  "homepage": "https://ateliq.co/docs/mcp/",
+  "repository": "https://github.com/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ateliq",
+    "fashion",
+    "jewellery",
+    "retail",
+    "virtual-try-on",
+    "ai-stylist",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

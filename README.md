@@ -1,0 +1,77 @@
+# Ateliq for AI assistants
+
+[Ateliq](https://ateliq.co) is AI for fashion and jewellery brands: an in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns.
+
+This repo connects AI assistants to the **Ateliq MCP server** at `https://ateliq.co/api/mcp`, so they can search ateliq.co, quote prices, describe the products and agents, read the gold price, and request a demo. **No account or key is needed.**
+
+## Claude Code
+
+```text
+/plugin marketplace add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
+/plugin install ateliq@ateliq
+```
+
+Then `/ateliq:ask <question>` or `/ateliq:demo`. Or add only the server:
+
+```bash
+claude mcp add --transport http ateliq https://ateliq.co/api/mcp
+```
+
+## Claude (claude.ai and desktop)
+
+Settings, Connectors, Add custom connector, then paste `https://ateliq.co/api/mcp`.
+
+## Gemini CLI
+
+```bash
+gemini extensions install https://github.com/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
+```
+
+Then `/ateliq:ask <question>` or `/ateliq:demo`.
+
+## Codex
+
+```bash
+codex plugin marketplace add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
+```
+
+## Cursor, VS Code, Windsurf and other MCP clients
+
+```json
+{ "mcpServers": { "ateliq": { "type": "http", "url": "https://ateliq.co/api/mcp" } } }
+```
+
+## ChatGPT
+
+See [chatgpt/README.md](chatgpt/README.md).
+
+## Agent skill
+
+```bash
+npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
+```
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search_ateliq_site` | Search every public page of ateliq.co; start here |
+| `get_ateliq_page` | Read one page as Markdown |
+| `list_ateliq_products`, `get_ateliq_product` | The Mirror, the Counter and the software |
+| `get_ateliq_pricing` | Every price in US dollars |
+| `list_ateliq_agents` | The twelve AI agents |
+| `get_gold_price` | The international gold price per gram and ounce |
+| `request_ateliq_demo` | Request a demo for a person who asked for one (the only tool that writes) |
+| `get_demo_request_status` | Check a demo request |
+
+A documentation server is at `https://ateliq.co/api/docs/mcp`. The same answers are on the REST API at `https://ateliq.co/api/v1` ([OpenAPI](https://ateliq.co/openapi.json)).
+
+## Links
+
+- Guide: https://ateliq.co/docs/mcp/
+- For agents: https://ateliq.co/agents.md
+- Privacy: https://ateliq.co/privacy/
+
+## Licence
+
+MIT

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ateliq",
+  "owner": {
+    "name": "Ateliq",
+    "url": "https://ateliq.co"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Ateliq, AI for fashion and jewellery brands."
+  },
+  "plugins": [
+    {
+      "name": "ateliq",
+      "source": "./plugins/ateliq",
+      "description": "Ask Ateliq from your AI assistant: search ateliq.co, quote prices, describe the Mirror, the Counter and the twelve AI agents, read the gold price, and request a demo. No key needed.",
+      "category": "productivity",
+      "homepage": "https://ateliq.co/docs/mcp/"
+    }
+  ]
+}

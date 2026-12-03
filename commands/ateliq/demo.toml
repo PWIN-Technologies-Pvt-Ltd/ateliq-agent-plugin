@@ -1,0 +1,6 @@
+description = "Request an Ateliq demo for yourself or your brand"
+prompt = """
+Request an Ateliq demo. Details given: {{args}}
+
+You need a full name, a work email (not a free mailbox) and the brand; ask for anything missing. Show the details back and ask for a yes before sending. Then call request_ateliq_demo with a new idempotency_key and tell the person a reply comes by email within two working days, or that they can book now at https://cal.id/nagent/product-walkthrough?duration=30.
+"""

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Ateliq"
+  short_description: "Answer questions about Ateliq and quote its prices"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ateliq"
+      description: "Ateliq MCP server (no sign-in)"
+      transport: "streamable_http"
+      url: "https://ateliq.co/api/mcp"

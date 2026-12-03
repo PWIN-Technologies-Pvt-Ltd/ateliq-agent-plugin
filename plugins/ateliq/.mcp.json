@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ateliq": {
+      "type": "http",
+      "url": "https://ateliq.co/api/mcp"
+    }
+  }
+}

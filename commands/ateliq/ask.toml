@@ -1,0 +1,6 @@
+description = "Ask Ateliq a question and answer from ateliq.co"
+prompt = """
+Answer this question about Ateliq from the source: {{args}}
+
+Call search_ateliq_site with the question, read the best result with get_ateliq_page, call get_ateliq_pricing for any price (US dollars), and list the pages you used with their addresses.
+"""

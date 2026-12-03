@@ -1,0 +1,11 @@
+{
+  "name": "ateliq",
+  "version": "1.0.0",
+  "description": "Ask Ateliq from your AI assistant: search ateliq.co, quote prices, describe the Mirror, the Counter and the twelve AI agents, read the gold price, and request a demo. No key needed.",
+  "mcpServers": {
+    "ateliq": {
+      "httpUrl": "https://ateliq.co/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

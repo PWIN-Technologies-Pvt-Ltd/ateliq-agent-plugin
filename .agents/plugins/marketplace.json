@@ -1,0 +1,20 @@
+{
+  "name": "ateliq",
+  "interface": {
+    "displayName": "Ateliq"
+  },
+  "plugins": [
+    {
+      "name": "ateliq",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/ateliq"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

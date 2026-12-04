@@ -63,6 +63,15 @@ npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 
 One skill: `npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin --skill ateliq-api`
 
+## npm packages
+
+| Package | What it is |
+| --- | --- |
+| [`ateliq`](https://www.npmjs.com/package/ateliq) ([source](packages/ateliq)) | The JavaScript and TypeScript SDK for the Ateliq API, and the `ateliq` CLI: `npm install ateliq`, `npx ateliq search "try-on"` |
+| [`ateliq-mcp`](https://www.npmjs.com/package/ateliq-mcp) ([source](packages/ateliq-mcp)) | The Ateliq MCP server over stdio, for apps that start servers with a command: `npx -y ateliq-mcp` |
+
+[`server.json`](server.json) is the MCP Registry entry, `co.ateliq/mcp`.
+
 ## Tools
 
 | Tool | What it does |

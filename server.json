@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.ateliq/mcp",
+  "title": "Ateliq",
+  "description": "AI for fashion and jewellery brands: search Ateliq, get prices and products, and request a demo.",
+  "version": "1.0.2",
+  "websiteUrl": "https://ateliq.co/docs/mcp/",
+  "icons": [
+    {
+      "src": "https://ateliq.co/logo-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ateliq.co/api/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "ateliq-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

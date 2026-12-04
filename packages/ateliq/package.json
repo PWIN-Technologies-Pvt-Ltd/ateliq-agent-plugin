@@ -1,0 +1,54 @@
+{
+  "name": "ateliq",
+  "version": "1.0.1",
+  "description": "Official Ateliq API SDK and CLI: search ateliq.co, get Ateliq products, prices and AI agents for fashion and jewellery brands, and request a demo. No key needed.",
+  "keywords": [
+    "ateliq",
+    "sdk",
+    "api",
+    "cli",
+    "fashion",
+    "jewellery",
+    "virtual-try-on",
+    "retail",
+    "ai-agents",
+    "mcp"
+  ],
+  "homepage": "https://ateliq.co/docs/api/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin.git",
+    "directory": "packages/ateliq"
+  },
+  "bugs": {
+    "url": "https://ateliq.co/contact/",
+    "email": "pb@ateliq.co"
+  },
+  "license": "MIT",
+  "author": "PWIN Technologies Pvt Ltd (https://ateliq.co)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ateliq": "bin/ateliq.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

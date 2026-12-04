@@ -12,6 +12,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from ._version import __version__
 from .client import Ateliq, AteliqError, Transport
+from .tryon import PLATFORMS, TryOnError, embed_snippet, tryon_url
 
 MCP = """Add the Ateliq MCP server to your agent:
 
@@ -82,6 +83,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id", help="demo request id")
 
     sub.add_parser("mcp", parents=[common], help="how to add the Ateliq MCP server to your agent")
+
+    p = sub.add_parser("tryon", parents=[common], help="the try-on line for your site and the link for your app")
+    p.add_argument("host", help="your Ateliq address, like try.example.com")
+    p.add_argument("piece", nargs="?", default=None, help="a SKU or Shopify handle for the app link")
+    p.add_argument("--platform", choices=PLATFORMS, help="shopify, woocommerce or custom")
     sub.add_parser("help", help="show this help")
     return parser
 
@@ -124,6 +130,22 @@ def main(argv: Optional[Sequence[str]] = None, *, transport: Optional[Transport]
         return 0
     if cmd == "mcp":
         out.write(MCP)
+        return 0
+    if cmd == "tryon":
+        # no network call: what a store pastes in its site and its app
+        try:
+            line = embed_snippet(args.host, args.platform)
+            link = tryon_url(args.host, args.piece or "YOUR-SKU")
+        except TryOnError as e:
+            sys.stderr.write("ateliq tryon: {}\n".format(e))
+            return 2
+        if args.json:
+            out.write(json.dumps({"embed": line, "app_url": link}, indent=2) + "\n")
+        else:
+            out.write(
+                "Website (before </body>, or in the footer):\n  {}\n\nApp web view:\n  {}\n\n"
+                "Docs: https://ateliq.co/docs/try-on/\n".format(line, link)
+            )
         return 0
 
     client = Ateliq(

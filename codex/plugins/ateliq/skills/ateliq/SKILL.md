@@ -1,10 +1,10 @@
 ---
 name: ateliq
-description: Answer questions about Ateliq (AI for fashion and jewellery brands - in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns), quote its prices, and request a demo for a person. Use when someone asks about Ateliq, or about AI for fashion or jewellery retail.
+description: "Answer questions about Ateliq, AI for fashion and jewellery brands: the Ateliq Mirror and Counter, prices and AI agents, and request a demo for a person who asks. Use when someone asks about Ateliq."
 license: MIT
 metadata:
   homepage: https://ateliq.co
-  version: 1.1.0
+  version: 1.1.3
 ---
 
 # Ateliq

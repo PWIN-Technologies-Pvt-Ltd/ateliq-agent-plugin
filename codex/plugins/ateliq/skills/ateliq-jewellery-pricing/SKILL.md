@@ -1,10 +1,10 @@
 ---
 name: ateliq-jewellery-pricing
-description: Price a gold jewellery piece from today's gold rate the way an honest jeweller's bill does it - net weight x 24K rate x purity, plus making charges, stones and tax - using the Ateliq gold price (get_gold_price tool or GET https://ateliq.co/api/v1/gold-price). Use when someone asks what a gold chain, ring, bangle or necklace should cost, wants a jewellery bill checked, asks today's gold price per gram in USD, INR, GBP or AED, or asks how karat, purity stamps (999, 916, 750, 585) or making charges work.
+description: "Price gold jewellery from today's gold rate the way a jeweller's bill does: weight, purity, making charges, stones and tax, using the Ateliq gold price. Use for gold price per gram, karat questions or checking a jewellery bill."
 license: MIT
 metadata:
   homepage: https://ateliq.co/tools/gold-price-calculator/
-  version: 1.0.0
+  version: 1.1.3
 ---
 
 # Jewellery pricing from the gold rate

@@ -4,6 +4,7 @@
 'use strict';
 
 const { Ateliq, AteliqError, VERSION } = require('../index.js');
+const { embedSnippet, tryOnUrl, TryOnError } = require('../tryon.cjs');
 
 const HELP = `ateliq ${VERSION}: the Ateliq API from the command line
 
@@ -18,6 +19,8 @@ Usage:
   ateliq gold-price
   ateliq demo-status <id>
   ateliq mcp                    how to add the Ateliq MCP server to your agent
+  ateliq tryon <your Ateliq address> [sku] [--platform=shopify|woocommerce|custom]
+                                the try-on line for your site and the link for your app
 
 Options:
   --json        Print the raw JSON answer
@@ -54,12 +57,29 @@ function printList(res, line) {
   if (res && res.pagination && res.pagination.has_more) process.stdout.write(`(more: --cursor ${res.pagination.next_cursor})\n`);
 }
 
+// Prints, with no network call, what a store pastes: the script line for its site and the /w link for its app.
+function tryon(args, flags) {
+  const [host, piece] = args;
+  if (!host) { process.stderr.write('ateliq tryon: give your Ateliq address, for example ateliq tryon try.example.com\n'); process.exitCode = 2; return; }
+  try {
+    const line = embedSnippet(host, { platform: flags.platform });
+    const link = tryOnUrl(host, piece || 'YOUR-SKU');
+    if (flags.json) { process.stdout.write(`${JSON.stringify({ embed: line, app_url: link }, null, 2)}\n`); return; }
+    process.stdout.write(`Website (before </body>, or in the footer):\n  ${line}\n\nApp web view:\n  ${link}\n\nDocs: https://ateliq.co/docs/try-on/\n`);
+  } catch (e) {
+    if (!(e instanceof TryOnError)) throw e;
+    process.stderr.write(`ateliq tryon: ${e.message}\n`);
+    process.exitCode = 2;
+  }
+}
+
 async function main(argv) {
   const { args, flags } = parse(argv);
   if (flags.version || flags.v) { process.stdout.write(`${VERSION}\n`); return; }
   const cmd = args.shift();
   if (!cmd || flags.help || flags.h || cmd === 'help') { process.stdout.write(HELP); return; }
   if (cmd === 'mcp') { process.stdout.write(MCP); return; }
+  if (cmd === 'tryon') { tryon(args, flags); return; }
 
   const client = new Ateliq({ sandbox: !!flags.sandbox, userAgent: `ateliq-cli/${VERSION}` });
   const list = { section: flags.section, limit: flags.limit, cursor: flags.cursor };

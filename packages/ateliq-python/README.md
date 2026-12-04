@@ -1,6 +1,6 @@
 # ateliq
 
-The official Python SDK and command line for the [Ateliq API](https://ateliq.co/docs/api/). Ateliq is AI for fashion and jewellery brands: an in-store AI stylist with live try-on (the Ateliq Mirror and Counter) and twelve AI agents for trends, design, shoots and campaigns.
+The official Python SDK and command line for Ateliq: server-side helpers for [Ateliq's web try-on](https://ateliq.co/docs/try-on/), and the [Ateliq API](https://ateliq.co/docs/api/). Ateliq is AI for fashion and jewellery brands: an in-store AI stylist with live try-on (the Ateliq Mirror and Counter) and twelve AI agents for trends, design, shoots and campaigns.
 
 Search ateliq.co, read any page, get products, prices and agents, read the gold spot price, and request a demo. No key is needed.
 
@@ -10,7 +10,30 @@ pip install ateliq
 
 Needs Python 3.9 or later. No dependencies: it uses only the standard library.
 
-## SDK
+## Try-on helpers for your backend
+
+Shoppers try your pieces on with their camera, then add them to your bag. The try-on runs in the browser from your store's Ateliq address (given when your store is set up). These helpers make no network calls.
+
+```python
+from ateliq.tryon import embed_snippet, tryon_url, order_session
+
+embed_snippet("try.example.com", "custom", home_button=False)  # the script tag for your page template
+tryon_url("try.example.com", "TS-CH-18")  # https://try.example.com/w?handle=TS-CH-18, for an app's web view
+order_session(order_webhook_json)  # "s-..." when the order came through try-on, else None
+```
+
+| Helper | What it gives |
+| --- | --- |
+| `embed_snippet(host, platform=None, *, home_button=True, auto_button=True, nonce=None)` | The script tag, HTML-escaped. `platform` is `"shopify"`, `"woocommerce"` or `"custom"`. |
+| `embed_url(host)` | `https://<host>/embed.js` |
+| `tryon_url(host, piece=None)` | The `/w?handle=` page for an iOS or Android web view, by SKU or Shopify handle. |
+| `order_session(order)`, `order_sessions(order)` | The try-on visit (`ateliq_session`) on a Shopify order (webhook, REST or GraphQL) or a WooCommerce order (webhook or REST). |
+| `shopify_variant_gid(variant_id)` | `gid://shopify/ProductVariant/<id>`, for Storefront API cart lines. |
+| `WOOCOMMERCE_PHP` | The PHP a WooCommerce store adds so the visit is kept on the order. |
+
+A bad address or platform raises `TryOnError` (a `ValueError`) with a `code`. Every option, with Shopify, WooCommerce, Next.js, iOS and Android examples: https://ateliq.co/docs/try-on/
+
+## API SDK
 
 ```python
 from ateliq import Ateliq
@@ -81,12 +104,14 @@ ateliq products
 ateliq agents
 ateliq demo-status <id>
 ateliq mcp        # how to add the Ateliq MCP server to your agent
+ateliq tryon try.example.com TS-CH-18   # your try-on line and app link
 ```
 
 Add `--json` for the raw answer and `--sandbox` for the sandbox. `python -m ateliq` works too.
 
 ## Links
 
+- Try-on docs: https://ateliq.co/docs/try-on/
 - SDK docs: https://ateliq.co/docs/sdk/
 - API docs: https://ateliq.co/docs/api/
 - OpenAPI: https://ateliq.co/openapi.json

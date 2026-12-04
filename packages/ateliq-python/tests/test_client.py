@@ -35,8 +35,8 @@ class Fake:
 
 class ClientTests(unittest.TestCase):
     def test_version_exports(self):
-        self.assertEqual(__version__, "1.0.0")
-        self.assertEqual(ateliq.VERSION, "1.0.0")
+        self.assertEqual(__version__, "1.1.0")
+        self.assertEqual(ateliq.VERSION, "1.1.0")
         self.assertTrue(issubclass(AteliqError, Exception))
 
     def test_builds_urls_and_query_strings(self):
@@ -82,7 +82,7 @@ class ClientTests(unittest.TestCase):
         Ateliq(transport=f).get_pricing()
         h = f.calls[0]["headers"]
         self.assertEqual(h["Accept"], "application/json")
-        self.assertEqual(h["User-Agent"], "ateliq-python/1.0.0")
+        self.assertEqual(h["User-Agent"], "ateliq-python/" + __version__)
         self.assertNotIn("Content-Type", h)
         self.assertEqual(f.calls[0]["timeout"], 30.0)
         Ateliq(transport=f, timeout=0, user_agent="me/1").get_pricing()

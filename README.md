@@ -77,12 +77,15 @@ npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 
 One skill: `npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin --skill ateliq-api`
 
-## npm packages
+## Packages
 
 | Package | What it is |
 | --- | --- |
-| [`ateliq`](https://www.npmjs.com/package/ateliq) ([source](packages/ateliq)) | The JavaScript and TypeScript SDK for the Ateliq API, and the `ateliq` CLI: `npm install ateliq`, `npx ateliq search "try-on"` |
-| [`ateliq-mcp`](https://www.npmjs.com/package/ateliq-mcp) ([source](packages/ateliq-mcp)) | The Ateliq MCP server over stdio, for apps that start servers with a command: `npx -y ateliq-mcp` |
+| [`ateliq`](https://www.npmjs.com/package/ateliq) on npm ([source](packages/ateliq)) | Web try-on for any website or React app (`ateliq/tryon`, `ateliq/react`), the JavaScript and TypeScript SDK for the Ateliq API, and the `ateliq` CLI: `npm install ateliq` |
+| [`ateliq-mcp`](https://www.npmjs.com/package/ateliq-mcp) on npm ([source](packages/ateliq-mcp)) | The Ateliq MCP server over stdio, for apps that start servers with a command: `npx -y ateliq-mcp` |
+| `ateliq` on PyPI ([source](packages/ateliq-python)) | Try-on helpers for Python backends (embed tag, app web view link, order attribution), the Python SDK for the Ateliq API, and the CLI: `pip install ateliq` (on PyPI once published) |
+
+Adding try-on to a store: https://ateliq.co/docs/try-on/
 
 [`server.json`](server.json) is the MCP Registry entry, `co.ateliq/mcp`.
 

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ateliq"
 dynamic = ["version"]
-description = "Official Ateliq API SDK and CLI: search ateliq.co, get Ateliq products, prices and AI agents for fashion and jewellery brands, and request a demo. No key needed."
+description = "Official Ateliq SDK and CLI: web try-on helpers for your backend (embed tag, app web view link, order attribution for Shopify and WooCommerce), and the Ateliq API. No key needed."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -23,6 +23,9 @@ keywords = [
   "ai-agents",
   "mcp",
   "gold-price",
+  "try-on",
+  "shopify",
+  "woocommerce",
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",

@@ -2,7 +2,7 @@
 // Ateliq API client. https://ateliq.co/docs/api/
 // No key is needed. Needs Node 18+ (or any runtime with fetch).
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const LIVE = 'https://ateliq.co/api/v1';
 const SANDBOX = 'https://ateliq.co/api/sandbox/v1';
 

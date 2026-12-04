@@ -3,7 +3,14 @@
   "mcpServers": {
     "ateliq": {
       "type": "streamable-http",
-      "url": "https://ateliq.co/api/mcp"
+      "url": "https://ateliq.co/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

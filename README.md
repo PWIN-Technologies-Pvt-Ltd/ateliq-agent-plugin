@@ -41,6 +41,20 @@ codex plugin marketplace add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 { "mcpServers": { "ateliq": { "type": "http", "url": "https://ateliq.co/api/mcp" } } }
 ```
 
+## Cline
+
+Cline accepts `streamableHttp`, not `http`. In Cline's MCP settings (`cline_mcp_settings.json`):
+
+```json
+{ "mcpServers": { "ateliq": { "type": "streamableHttp", "url": "https://ateliq.co/api/mcp" } } }
+```
+
+Or run it locally over stdio:
+
+```json
+{ "mcpServers": { "ateliq": { "command": "npx", "args": ["-y", "ateliq-mcp"] } } }
+```
+
 ## ChatGPT
 
 See [chatgpt/README.md](chatgpt/README.md).

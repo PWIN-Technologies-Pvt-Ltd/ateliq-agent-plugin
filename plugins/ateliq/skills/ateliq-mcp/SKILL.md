@@ -15,7 +15,7 @@ metadata:
 | Server | `https://ateliq.co/api/mcp` - Streamable HTTP, JSON answers, stateless |
 | Docs server | `https://ateliq.co/api/docs/mcp` - `search_ateliq_docs`, `get_ateliq_docs_page` |
 | Sign-in | None. No key, no account |
-| MCP Registry | `co.ateliq/mcp` |
+| MCP Registry | `co.ateliq/mcp` (remote, and npm package `ateliq-mcp`) |
 | Server card | `https://ateliq.co/.well-known/mcp/server-card.json` |
 | Guide | https://ateliq.co/docs/mcp/ |
 
@@ -35,6 +35,14 @@ Or the plugin, which adds the server, two commands and the skills:
 /plugin marketplace add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 /plugin install ateliq@ateliq
 ```
+
+**Apps that start servers with a command** (Claude Desktop, Cursor, Windsurf and others) can run the [`ateliq-mcp`](https://www.npmjs.com/package/ateliq-mcp) npm package over stdio; it forwards to the same server:
+
+```json
+{ "mcpServers": { "ateliq": { "command": "npx", "args": ["-y", "ateliq-mcp"] } } }
+```
+
+Claude Code over stdio: `claude mcp add ateliq -- npx -y ateliq-mcp`
 
 **Claude (claude.ai and the desktop app):** Settings > Connectors > Add custom connector > paste `https://ateliq.co/api/mcp`, no authentication.
 

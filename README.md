@@ -1,5 +1,7 @@
 # Ateliq for AI assistants
 
+![ChatGPT using the Ateliq MCP server: it searches ateliq.co and shows Ateliq's prices](https://raw.githubusercontent.com/PWIN-Technologies-Pvt-Ltd/ateliq-mcp/main/media/chatgpt-ateliq-mcp.gif)
+
 [Ateliq](https://ateliq.co) is AI for fashion and jewellery brands: an in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns.
 
 This repo connects AI assistants to the **Ateliq MCP server** at `https://ateliq.co/api/mcp`, so they can search ateliq.co, quote prices, describe the products and agents, read the gold price, and request a demo. **No account or key is needed.**

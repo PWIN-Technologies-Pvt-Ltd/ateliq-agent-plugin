@@ -104,6 +104,12 @@ Adding try-on to a store: https://ateliq.co/docs/try-on/
 
 A documentation server is at `https://ateliq.co/api/docs/mcp`. The same answers are on the REST API at `https://ateliq.co/api/v1` ([OpenAPI](https://ateliq.co/openapi.json)).
 
+## Try it on Glama
+
+[![PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin MCP server](https://glama.ai/mcp/servers/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin/badges/card.svg)](https://glama.ai/mcp/servers/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin)
+
+The Ateliq MCP server is listed on [Glama](https://glama.ai/mcp/servers/PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin). There you can browse its tools, check its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
+
 ## Links
 
 - Guide: https://ateliq.co/docs/mcp/

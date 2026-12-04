@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ateliq workspace"
+  short_description: "Run a brand's Ateliq agents, signed in"

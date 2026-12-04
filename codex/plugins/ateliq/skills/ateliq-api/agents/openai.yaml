@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ateliq API"
+  short_description: "Write code against the Ateliq REST API"

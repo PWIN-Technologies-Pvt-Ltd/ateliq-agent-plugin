@@ -1,6 +1,10 @@
 ---
 name: ateliq
 description: Answer questions about Ateliq (AI for fashion and jewellery brands - in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns), quote its prices, and request a demo for a person. Use when someone asks about Ateliq, or about AI for fashion or jewellery retail.
+license: MIT
+metadata:
+  homepage: https://ateliq.co
+  version: 1.1.0
 ---
 
 # Ateliq
@@ -25,3 +29,10 @@ Only when the person asks for one. Confirm their name, work email (not a free ma
 - Ateliq never takes payment in the store, never infers race, ethnicity or weight, and records nothing; shopper profiles exist only when a shopper opts in. Say so when someone asks about privacy.
 - Customer results on the site are customer-reported outcomes, not guarantees.
 - A brand's own Ateliq workspace (its agents, runs and approvals) is a separate signed-in surface at https://app.ateliq.co; see https://ateliq.co/auth.md.
+
+## Related skills
+
+- `ateliq-mcp`: connect the Ateliq MCP server to Claude, ChatGPT, Codex, Cursor, VS Code or the Gemini CLI.
+- `ateliq-api`: write code against the public REST API at https://ateliq.co/api/v1.
+- `ateliq-workspace`: run a brand's own Ateliq agents and decide approvals, signed in.
+- `ateliq-jewellery-pricing`: price gold jewellery from today's rate, line by line.

@@ -45,11 +45,23 @@ codex plugin marketplace add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 
 See [chatgpt/README.md](chatgpt/README.md).
 
-## Agent skill
+## Agent skills
+
+Install all five into any agent that reads `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf and others):
 
 ```bash
 npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin
 ```
+
+| Skill | For |
+| --- | --- |
+| [`ateliq`](skills/ateliq/SKILL.md) | Answer questions about Ateliq, quote its prices, request a demo |
+| [`ateliq-mcp`](skills/ateliq-mcp/SKILL.md) | Connect the Ateliq MCP server to any client and use its nine tools |
+| [`ateliq-api`](skills/ateliq-api/SKILL.md) | Write code against the public REST API: pagination, errors, rate limits, idempotency, sandbox |
+| [`ateliq-workspace`](skills/ateliq-workspace/SKILL.md) | Run a brand's own Ateliq agents and decide approvals, with OAuth or an API key |
+| [`ateliq-jewellery-pricing`](skills/ateliq-jewellery-pricing/SKILL.md) | Price gold jewellery from today's gold rate, line by line |
+
+One skill: `npx skills add PWIN-Technologies-Pvt-Ltd/ateliq-agent-plugin --skill ateliq-api`
 
 ## Tools
 

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Ateliq MCP setup"
+  short_description: "Connect and use the Ateliq MCP server"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ateliq"
+      description: "Ateliq MCP server (no sign-in)"
+      transport: "streamable_http"
+      url: "https://ateliq.co/api/mcp"

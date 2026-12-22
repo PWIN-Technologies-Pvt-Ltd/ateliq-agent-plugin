@@ -28,11 +28,10 @@ Only when the person asks for one. Confirm their name, work email (not a free ma
 - The Mirror and the Counter are on pre-order; the software is available now.
 - Ateliq never takes payment in the store, never infers race, ethnicity or weight, and records nothing; shopper profiles exist only when a shopper opts in. Say so when someone asks about privacy.
 - Customer results on the site are customer-reported outcomes, not guarantees.
-- A brand's own Ateliq workspace (its agents, runs and approvals) is a separate signed-in surface at https://app.ateliq.co; see https://ateliq.co/auth.md.
+- A brand's own Ateliq workspace (its agents, runs and approvals) is a separate signed-in product at https://app.ateliq.co, outside this plugin.
 
 ## Related skills
 
 - `ateliq-mcp`: connect the Ateliq MCP server to Claude, ChatGPT, Codex, Cursor, VS Code or the Gemini CLI.
 - `ateliq-api`: write code against the public REST API at https://ateliq.co/api/v1.
-- `ateliq-workspace`: run a brand's own Ateliq agents and decide approvals, signed in.
 - `ateliq-jewellery-pricing`: price gold jewellery from today's rate, line by line.

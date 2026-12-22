@@ -3,6 +3,10 @@
     "ateliq": {
       "type": "http",
       "url": "https://ateliq.co/api/mcp"
+    },
+    "ateliq-docs": {
+      "type": "http",
+      "url": "https://ateliq.co/api/docs/mcp"
     }
   }
 }

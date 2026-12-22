@@ -121,4 +121,4 @@ The version is in the path. `v1` only gains fields and endpoints. A breaking cha
 
 ## Not this API
 
-A brand's own workspace (running its agents, approvals, knowledge, webhooks) is a separate API at `https://app.ateliq.co/api/v1` that needs OAuth 2.1 or an API key - see the `ateliq-workspace` skill.
+A brand's own workspace (running its agents, approvals, knowledge, webhooks) is a separate signed-in product at https://app.ateliq.co, outside this plugin.

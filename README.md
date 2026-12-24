@@ -1,5 +1,7 @@
 # Ateliq for AI assistants
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/pwin-technologies-pvt-ltd-ateliq-agent-plugin-g2d4x3?v=a7ad2422511689262d0e2bef602011dc)](https://m8ven.ai/mcp/pwin-technologies-pvt-ltd-ateliq-agent-plugin-g2d4x3?s=readme)
+
 ![ChatGPT using the Ateliq MCP server: it searches ateliq.co and shows Ateliq's prices](https://raw.githubusercontent.com/PWIN-Technologies-Pvt-Ltd/ateliq-mcp/main/media/chatgpt-ateliq-mcp.gif)
 
 [Ateliq](https://ateliq.co) is AI for fashion and jewellery brands: an in-store AI stylist with live try-on in the Ateliq Mirror and Counter, jewellery priced from the day's metal rate, and twelve AI agents for trends, design, shoots and campaigns.
